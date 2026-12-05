@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "1.61.1"
+  version: "1.62.0"
 
 recipe:
   name: goose
@@ -9,7 +9,7 @@ recipe:
 
 source:
   url: https://github.com/aaif-goose/goose/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: fe323170387ee7418f745b59b93fba5b1749ea85c6e8a1cf49d28521e9d817b4
+  sha256: 02ad9e8109be5b1c68ee065d4ac8f1440554d0e0ce61d6a42bea2449b6610932
 
 build:
   number: 0
