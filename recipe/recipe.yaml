@@ -31,7 +31,7 @@ outputs:
             cargo-bundle-licenses --format yaml --output ${{ SRC_DIR }}\THIRDPARTY.yml
           else: |
             export CMAKE_GENERATOR=Ninja
-            export RUSTFLAGS="-Clink-arg=-L${PREFIX}/lib -Clink-arg=-lomp"
+            export RUSTFLAGS="-Clink-arg=-L${PREFIX}/lib -Clink-arg=-lomp -Clink-arg=-Wl,-headerpad_max_install_names"
             pushd crates/goose-cli
             cargo-bundle-licenses --format yaml --output ${{ SRC_DIR }}/THIRDPARTY.yml
         - cargo install --no-track --locked --root ${{ PREFIX }} --path .
