@@ -12,7 +12,7 @@ source:
   sha256: 31f1cc2fc33ab03f907f37531977ed89ab7006b0245babf9e134b6923ee95156
 
 build:
-  number: 0
+  number: 1
 
 outputs:
   - package:
@@ -36,6 +36,14 @@ outputs:
             cargo-bundle-licenses --format yaml --output ${{ SRC_DIR }}/THIRDPARTY.yml
         - cargo install --no-track --locked --root ${{ PREFIX }} --path .
         - popd
+        # Keep the caller's Conda environment when launched via pixi global.
+        - if: win
+          then:
+            - if not exist "%PREFIX%\etc\pixi\goose" mkdir "%PREFIX%\etc\pixi\goose"
+            - type nul > "%PREFIX%\etc\pixi\goose\global-ignore-conda-prefix"
+          else:
+            - mkdir -p "${PREFIX}/etc/pixi/goose"
+            - touch "${PREFIX}/etc/pixi/goose/global-ignore-conda-prefix"
     requirements:
       build:
         - ${{ compiler('cxx') }}
@@ -56,6 +64,9 @@ outputs:
         - clangdev
         - zlib
     tests:
+      - package_contents:
+          files:
+            - etc/pixi/goose/global-ignore-conda-prefix
       - script:
           - goose --version
           - goose --help
